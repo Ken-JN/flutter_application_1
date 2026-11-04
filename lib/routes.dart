@@ -4,12 +4,15 @@ import 'package:flutter_application_1/Menu/profile_page.dart';
 import 'package:flutter_application_1/Pages/confirmreg_page.dart';
 import 'package:flutter_application_1/Pages/detailistmakanan_page.dart';
 import 'package:flutter_application_1/Pages/listmakanan_page.dart';
+import 'package:flutter_application_1/Pages/login_clone.dart';
 import 'package:flutter_application_1/Pages/mainmenu_page.dart';
 import 'package:flutter_application_1/Pages/menu_drawer_page.dart';
 import 'package:flutter_application_1/Pages/registration_page.dart';
 import 'package:get/get.dart';
 
 class Routes {
+  static const String login = "/login";
+  static const String loginclone = "/login_clone";
   static const String registration = "/registration";
   static const String confirmreg = "/confirm_reg";
   static const String listmakanan = "/list_makanan";
@@ -21,6 +24,8 @@ class Routes {
   static const String profile = "/profile";
 
   static final myPages = [
+    GetPage(name: login, page: () => LoginClone()),
+    GetPage(name: loginclone, page: () => LoginClone()),
     GetPage(name: confirmreg, page: () => ConfirmRegPage()),
     GetPage(name: registration, page: () => RegistrationPage()),
     GetPage(name: listmakanan, page: () => ListMakananPage()),

@@ -1,72 +1,74 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/Components/custom_textField.dart';
+import 'package:flutter_application_1/Controller/login_controller.dart';
+import 'package:flutter_application_1/routes.dart';
+import 'package:get/get.dart';
 
-class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+class LoginPage extends StatelessWidget {
+  LoginPage({super.key});
 
-  @override
-  State<LoginPage> createState() => _LoginPageState();
-}
+  final controller = Get.put(LoginController());
 
-class _LoginPageState extends State<LoginPage> {
-  TextEditingController txtUsername = TextEditingController();
-    TextEditingController txtPassword = TextEditingController();
-    String statusLogin = "";
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Ini Login Page king"),),
-      body: Column(
-        children: [
-          Text("Welkam tu ma paradiseee " + statusLogin.toString(),
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.blue)),
-          Container(
-            margin: EdgeInsets.all(20),
-            child: CustomTextField(
-              textColor: Colors.white,
-              txtController: txtUsername,
-              MyHint: "Username",
-              
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.all(20),
-            child: CustomTextField(
-              textColor: Colors.white,
-              txtController: txtPassword,
-              MyHint: "Password",
-          
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+      appBar: AppBar(title: const Text("Ini Login Page king")),
+      body: SingleChildScrollView(
+        child: Column(
           children: [
-            ElevatedButton(style: ButtonStyle(),onPressed: () {
-              String username = txtUsername.text;
-              String password = txtPassword.text;
-              if(username == "admin" && password == "admin"){
-                
-                setState(() {
-                  statusLogin = "admin";
-                  print("Login Berhasil");
-                });
-                
-              }else{
-                
-                setState(() {
-                  statusLogin = "gagal";
-                  print("Login Gagal");
-                });
-                
-              }
-            },child: Text('Login'),),
-            ElevatedButton(style: ButtonStyle(),onPressed: () {},child: Text('Register'),)
-            ],
+            const Padding(
+              padding: EdgeInsets.only(top: 20),
+              child: Text(
+                "Welkam tu ma paradiseee",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
+                ),
+              ),
             ),
-        ],
-      ), 
+            Container(
+              margin: const EdgeInsets.all(20),
+              child: CustomTextField(
+                textColor: Colors.black,
+                txtController: controller.txtUsername,
+                MyHint: "Username",
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.all(20),
+              child: CustomTextField( 
+                textColor: Colors.black,
+                txtController: controller.txtPassword,
+                MyHint: "Password",
+              ),
+            ),
+            const SizedBox(height: 10),
+            Obx(
+              () => controller.isLoading.value
+                  ? Center(child: CircularProgressIndicator())
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            controller.login();
+                          },
+                          child: const Text('Login'),
+                        ),
+                        const SizedBox(width: 15),
+                        ElevatedButton(
+                          onPressed: () {
+                            Get.toNamed(Routes.registration);
+                          },
+                          child: const Text('Register'),
+                        ),
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
