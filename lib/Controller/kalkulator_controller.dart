@@ -11,7 +11,7 @@ class KalkulatorController extends GetxController{
     hasil.value = hasilTambah;
     Get.snackbar(
       "Hasil Tambah",
-      "Hasilnya ${hasilTambah}",
+      "Hasilnya $hasilTambah",
       snackPosition: SnackPosition.BOTTOM,
     );
   }
@@ -21,7 +21,7 @@ class KalkulatorController extends GetxController{
     hasil.value = hasilKurang;
      Get.snackbar(
       "Hasil Kurang",
-      "Hasilnya ${hasilKurang}",
+      "Hasilnya $hasilKurang",
       snackPosition: SnackPosition.BOTTOM,
     );
   }
@@ -30,7 +30,7 @@ class KalkulatorController extends GetxController{
     hasil.value = hasilKali;
      Get.snackbar(
       "Hasil Kali",
-      "Hasilnya ${hasilKali}",
+      "Hasilnya $hasilKali",
       snackPosition: SnackPosition.BOTTOM,
     );
   }
@@ -40,7 +40,7 @@ class KalkulatorController extends GetxController{
       hasil.value = hasilBagi;
        Get.snackbar(
       "Hasil Bagi",
-      "Hasilnya ${hasilBagi}",
+      "Hasilnya $hasilBagi",
       snackPosition: SnackPosition.BOTTOM,
     );
     }else{

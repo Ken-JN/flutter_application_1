@@ -34,7 +34,7 @@ class KalkulatorPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ElevatedButton(
-                style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.orange)),
+                style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Colors.orange)),
                 onPressed: () {
                   int angka1 = int.parse(txtAngka1.text);
                   int angka2 = int.parse(txtAngka2.text);
@@ -46,7 +46,7 @@ class KalkulatorPage extends StatelessWidget {
               SizedBox(width: 20),
 
               ElevatedButton(
-                style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.orange)),
+                style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Colors.orange)),
                 onPressed: () {
                   int angka1 = int.parse(txtAngka1.text);
                   int angka2 = int.parse(txtAngka2.text);
@@ -58,7 +58,7 @@ class KalkulatorPage extends StatelessWidget {
               SizedBox(width: 20),
 
               ElevatedButton(
-                style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.blue)),
+                style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                 onPressed: () {
                   int angka1 = int.parse(txtAngka1.text);
                   int angka2 = int.parse(txtAngka2.text);
@@ -70,7 +70,7 @@ class KalkulatorPage extends StatelessWidget {
               SizedBox(width: 20),
 
               ElevatedButton(
-                style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.blue)),
+                style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                 onPressed: () {
                   int angka1 = int.parse(txtAngka1.text);
                   int angka2 = int.parse(txtAngka2.text);
@@ -93,7 +93,7 @@ class KalkulatorPage extends StatelessWidget {
           SizedBox(height: 30),
 
           ElevatedButton(
-            style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.red)),
+            style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Colors.red)),
             onPressed: () {
               controller.reset();
 

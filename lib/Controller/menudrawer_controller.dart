@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/Menu/history_page.dart';
 import 'package:flutter_application_1/Menu/home_page.dart';
 import 'package:flutter_application_1/Menu/profile_page.dart';
+import 'package:flutter_application_1/Pages/football_page.dart';
 import 'package:get/get.dart';
 
 class MenudrawerController extends GetxController {
@@ -15,5 +16,6 @@ class MenudrawerController extends GetxController {
     HomePage(),
     HistoryPage(),
     ProfilePage(),
+    FootballPage(),
   ];
 }

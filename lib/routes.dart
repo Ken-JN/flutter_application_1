@@ -3,6 +3,7 @@ import 'package:flutter_application_1/Menu/home_page.dart';
 import 'package:flutter_application_1/Menu/profile_page.dart';
 import 'package:flutter_application_1/Pages/confirmreg_page.dart';
 import 'package:flutter_application_1/Pages/detailistmakanan_page.dart';
+import 'package:flutter_application_1/Pages/football_page.dart';
 import 'package:flutter_application_1/Pages/listmakanan_page.dart';
 import 'package:flutter_application_1/Pages/login_clone.dart';
 import 'package:flutter_application_1/Pages/mainmenu_page.dart';
@@ -22,6 +23,7 @@ class Routes {
   static const String history = "/history";
   static const String home = "/home";
   static const String profile = "/profile";
+  static const String football = "/football";
 
   static final myPages = [
     GetPage(name: login, page: () => LoginClone()),
@@ -35,5 +37,6 @@ class Routes {
     GetPage(name: history, page: () => const HistoryPage()),
     GetPage(name: home, page: () => HomePage()),
     GetPage(name: profile, page: () => const ProfilePage()),
+    GetPage(name: football, page: () => FootballPage()),
   ];
 }

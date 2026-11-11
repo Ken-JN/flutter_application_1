@@ -1,5 +1,5 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/Models/login_model.dart';
 import 'package:flutter_application_1/routes.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -9,6 +9,7 @@ class LoginController extends GetxController {
   TextEditingController txtPassword = TextEditingController();
 
   var isLoading = false.obs;
+  var loginModel = Rxn<LoginModel>();
 
   void login() async {
     if (txtUsername.text.isEmpty || txtPassword.text.isEmpty) {
@@ -26,12 +27,17 @@ class LoginController extends GetxController {
         isLoading.value = false;
 
         if (response.statusCode == 200) {
-          final data = jsonDecode(response.body);
-          if (data['status'] == true) {
-            Get.snackbar("Success", data['message']);
+           loginModel.value = loginModelFromJson(response.body);
+
+          if (loginModel.value?.status == true) {
+
+            Get.snackbar("Success", loginModel.value!.message.toString());
             Get.offNamed(Routes.menudrawer);
+
           } else {
-            Get.snackbar("Error", data['message']);
+
+            Get.snackbar("Error", loginModel.value!.message.toString());
+
           }
         } else {
           Get.snackbar("Error", "Check internet connection");

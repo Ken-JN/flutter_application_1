@@ -7,7 +7,7 @@ class LoginClone extends StatelessWidget {
   LoginClone({super.key});
 
   final controller = Get.put(LoginController());
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(

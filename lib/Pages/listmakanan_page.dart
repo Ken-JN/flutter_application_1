@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/Pages/detailistmakanan_page.dart';
 import 'package:flutter_application_1/routes.dart';
 import 'package:get/get.dart';
 import 'package:flutter_application_1/Controller/listmakanan_controller.dart';
@@ -14,7 +13,7 @@ class ListMakananPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text("List Makanan")),
       body: Container(
-        margin: EdgeInsets.all(15),
+        margin: EdgeInsets.all(18),
         child: Obx(
           () => ListView.builder(
             itemCount: controller.listMakanan.length,
@@ -40,7 +39,7 @@ class ListMakananPage extends StatelessWidget {
                   elevation: 10,
                   child: Container(
                     width: double.infinity,
-                    margin: EdgeInsets.all(10),
+                    margin: EdgeInsets.all(12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -52,8 +51,8 @@ class ListMakananPage extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "Harga: " + makanan.hargaMakanan,
-                          style: TextStyle(fontSize: 16),
+                          "Harga: ${makanan.hargaMakanan}",
+                          style: TextStyle(fontSize: 14),
                         ),
                       ],
                     ),

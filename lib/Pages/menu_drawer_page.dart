@@ -74,6 +74,14 @@ class MenuDrawerPage extends StatelessWidget {
                 Get.back();
               },
             ),
+            ListTile(
+              leading: const Icon(Icons.sports_soccer),
+              title: const Text('Football'),
+              onTap: () {
+                controller.changePage(3);
+                Get.back();
+              },
+            ),
           ],
         ),
       ),

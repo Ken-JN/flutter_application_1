@@ -39,7 +39,7 @@ class DetailListMakanan extends StatelessWidget {
 
 
               Text(
-                "Harga: " + controller.hargaMakanan,
+                "Harga: ${controller.hargaMakanan}",
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -58,7 +58,7 @@ class DetailListMakanan extends StatelessWidget {
                   Icon(Icons.star, color: Color.fromARGB(255, 248, 186, 2)),
                   SizedBox(width: 5),
                   Text(
-                    controller.rating + " / 5",
+                    "${controller.rating} / 5",
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ],
