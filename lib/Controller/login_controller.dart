@@ -3,6 +3,7 @@ import 'package:flutter_application_1/Models/login_model.dart';
 import 'package:flutter_application_1/routes.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginController extends GetxController {
   TextEditingController txtUsername = TextEditingController();
@@ -27,17 +28,16 @@ class LoginController extends GetxController {
         isLoading.value = false;
 
         if (response.statusCode == 200) {
-           loginModel.value = loginModelFromJson(response.body);
+          loginModel.value = loginModelFromJson(response.body);
 
           if (loginModel.value?.status == true) {
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString('token', loginModel.value!.token);
 
             Get.snackbar("Success", loginModel.value!.message.toString());
-            Get.offNamed(Routes.menudrawer);
-
+            Get.offAllNamed(Routes.menudrawer);
           } else {
-
             Get.snackbar("Error", loginModel.value!.message.toString());
-
           }
         } else {
           Get.snackbar("Error", "Check internet connection");
@@ -47,5 +47,17 @@ class LoginController extends GetxController {
         Get.snackbar("Error", e.toString());
       }
     }
+  }
+
+  void logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('token');
+
+    txtUsername.clear();
+    txtPassword.clear();
+    loginModel.value = null;
+
+    Get.snackbar("Logout", "Berhasil keluar dari akun");
+    Get.offAllNamed(Routes.login);
   }
 }

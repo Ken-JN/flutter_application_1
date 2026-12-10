@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/Controller/login_controller.dart';
 import 'package:flutter_application_1/Controller/menudrawer_controller.dart';
 import 'package:get/get.dart';
 
@@ -80,6 +81,18 @@ class MenuDrawerPage extends StatelessWidget {
               onTap: () {
                 controller.changePage(3);
                 Get.back();
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.logout, color: Colors.red),
+              title: const Text(
+                'Logout',
+                style: TextStyle(color: Colors.red),
+              ),
+              onTap: () {
+                final loginController = Get.put(LoginController());
+                loginController.logout();
               },
             ),
           ],

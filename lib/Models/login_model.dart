@@ -22,9 +22,9 @@ class LoginModel {
     });
 
     factory LoginModel.fromJson(Map<String, dynamic> json) => LoginModel(
-        status: json["status"],
-        message: json["message"],
-        token: json["token"],
+        status: json["status"] ?? false,
+        message: json["message"] ?? "",
+        token: json["token"] ?? "",
     );
 
     Map<String, dynamic> toJson() => {  // bisa dihapus

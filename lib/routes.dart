@@ -9,9 +9,11 @@ import 'package:flutter_application_1/Pages/login_clone.dart';
 import 'package:flutter_application_1/Pages/mainmenu_page.dart';
 import 'package:flutter_application_1/Pages/menu_drawer_page.dart';
 import 'package:flutter_application_1/Pages/registration_page.dart';
+import 'package:flutter_application_1/Pages/splashscreen_page.dart';
 import 'package:get/get.dart';
 
 class Routes {
+  static const String splashscreen = "/splashscreen";
   static const String login = "/login";
   static const String loginclone = "/login_clone";
   static const String registration = "/registration";
@@ -26,6 +28,7 @@ class Routes {
   static const String football = "/football";
 
   static final myPages = [
+    GetPage(name: splashscreen, page: () => SplashscreenPage()),
     GetPage(name: login, page: () => LoginClone()),
     GetPage(name: loginclone, page: () => LoginClone()),
     GetPage(name: confirmreg, page: () => ConfirmRegPage()),
